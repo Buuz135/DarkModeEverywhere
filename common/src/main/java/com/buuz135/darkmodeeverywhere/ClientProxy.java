@@ -113,6 +113,7 @@ public class ClientProxy {
 
     public void addShaderBlacklist(String classMethodBlacklist) {
         MODDED_BLACKLIST.add(classMethodBlacklist);
+        BLACKLISTED_ELEMENTS.clear();
     }
 
     private int getNextShaderValueIndex() {
