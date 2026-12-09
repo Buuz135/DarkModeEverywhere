@@ -37,6 +37,8 @@ public class ClientProxy {
     private static HashMap<ResourceLocation, Promise<ShaderInstance>> ON_SHADERS_LOADED = new HashMap<>();
     public static List<ShaderConfig.ShaderValue> SHADER_VALUES = new ArrayList<>();
     public static ShaderConfig.ShaderValue SELECTED_SHADER_VALUE = null;
+    // True while GameRenderer draws the HUD (Gui.render). Only touched on the render thread, see GameRenderMixin.
+    public static boolean RENDERING_HUD = false;
 
     public ClientProxy() {
         eventExecutor = new DefaultEventExecutor();
