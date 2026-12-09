@@ -20,6 +20,7 @@ public class FontMixin {
     private static void darkModeEverywhere$adjustColorA(int color, CallbackInfoReturnable<Integer> cir) {
         if (ClientProxy.SELECTED_SHADER_VALUE == null) return;
         if (Minecraft.getInstance().screen == null) return;
+        if (ClientProxy.RENDERING_HUD) return;
         if (color == 0) return;
         var callerClassName = ClassUtil.getCallerClassName();
         if (callerClassName != null && ClientProxy.isElementNameBlacklisted(callerClassName)) return;
